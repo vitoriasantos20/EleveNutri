@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Planos - EleveNutri{% endblock %}
+
+{% block content %}
+
+<section id="titulo">
+    <h1>Escolha Seu Plano Ideal</h1>
+    <p>Todos os planos incluem acompanhamento nutricional profissional e acesso ao nosso <br> app. Escolha o que melhor
+        se adequa ao seu perfil e objetivos.</p>
+</section>
+
+<section class="planos">
+    <div class="cards">
+        
+        <div class="card-individual">
+            <h2>Plano Básico</h2>
+            <p>Ideal para quem está começando na jornada saudável</p>
+            <h1>R$ 89<span> /mês</span></h1>
+            <ul class="lista-planos">
+                <li>Cardápio personalizado mensal</li>
+                <li>Lista de compras semanal</li>
+                <li>3 receitas exclusivas/mês</li>
+                <li>Suporte por email</li>
+                <li>Acesso ao app móvel</li>
+            </ul>
+            <div class="btn">
+                <a href="cadastro.html?plano=basico">Escolher Básico</a>
+            </div>
+        </div>
+        
+        <div class="card-individual">
+            <h2>Plano Premium</h2>
+            <p>Acompanhamento completo com resultados garantidos</p>
+            <h1>R$ 149<span> /mês</span></h1>
+            <ul class="lista-planos">
+                <li>Cardápio personalizado mensal</li>
+                <li>Lista de compras automática</li>
+                <li>10 receitas exclusivas/mês</li>
+                <li>Consulta mensal com nutricionista</li>
+                <li>Suporte prioritário via WhatsApp</li>
+                <li>Relatórios de progresso</li>
+                <li>Acesso ao app móvel premium</li>
+            </ul>
+            <div class="btn">
+                <a href="cadastro.html?plano=premium">Escolher Premium</a>
+            </div>
+        </div>
+        
+        <div class="card-individual">
+            <h2>Plano VIP</h2>
+            <p>Experiência premium com atendimento personalizado</p>
+            <h1>R$ 200<span> /mês</span></h1>
+            <ul class="lista-planos">
+                <li>Cardápio personalizado diário</li>
+                <li>Lista de compras inteligente</li>
+                <li>Receitas ilimitadas</li>
+                <li>Consultas semanais</li>
+                <li>Suporte 24/7 via WhatsApp</li>
+                <li>Coaching nutricional</li>
+                <li>Relatórios detalhados</li>
+                <li>App premium + wearables</li>
+                <li>Grupo VIP exclusivo</li>
+            </ul>
+            <div class="btn">
+                <a href="cadastro.html?plano=vip">Escolher VIP</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="clear"></div>
+
+<section class="sessao-duvidas">
+    <h1>Dúvidas Frequentes sobre os Planos</h1>
+    <p>Ainda tem dúvidas? Confira as perguntas mais comuns sobre nossos planos</p>
+    <div class="perguntas">
+        <h3>Posso trocar de plano depois?</h3>
+        <p>Sim! Você pode fazer upgrade ou downgrade do seu plano a qualquer momento. As alterações entram em vigor no
+            próximo ciclo de cobrança.</p>
+    </div>
+    <div class="perguntas">
+        <h3>Como funciona a primeira consulta?</h3>
+        <p>Todos os planos incluem uma consulta inicial gratuita onde fazemos sua avaliação completa, entendemos seus
+            objetivos e criamos seu primeiro cardápio personalizado.</p>
+    </div>
+    <div class="perguntas">
+        <h3>Há desconto para anuidade?</h3>
+        <p>Sim! Clientes que optam pelo pagamento anual recebem 20% de desconto. Entre em contato conosco para saber
+            mais sobre esta opção.</p>
+    </div>
+</section>
+
+<section class="agen-consulta">
+    <h2>Ainda em Dúvida?</h2>
+    <p>Fale com um de nossos nutricionistas e descubra qual plano é ideal para <br>você. Consulta inicial gratuita e sem
+        compromisso!</p>
+    <div class="btn">
+        <a href="suporte.html">Agendar Consulta Gratuita</a>
+    </div>
+</section>
+
+{% endblock %}

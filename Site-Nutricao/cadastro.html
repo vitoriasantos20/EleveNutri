@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block title %}Cadastro - EleveNutri{% endblock %}
+
+{% block content %}
+
+<section id="titulo">
+    <h1>Formulário de Cadastro</h1>
+    <p>Você está a um passo de começar sua jornada saudável!</p>
+</section>
+
+<section class="container" style="max-width: 700px; margin: 30px auto;">
+    
+    <div id="mensagem-cadastro" style="display: none; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        </div>
+    <form id="form-cadastro-plano">
+        
+        <h3 id="plano-escolhido-titulo" style="text-align: center; margin-bottom: 20px;"></h3>
+
+        <style>
+            .form-group { margin-bottom: 15px; }
+            .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+            .form-group input { 
+                width: 100%; 
+                padding: 10px; 
+                border: 1px solid #ccc;
+                border-radius: 5px;
+                box-sizing: border-box; 
+            }
+            form button {
+                display: inline-block;
+                background-color: rgb(95, 235, 95);
+                color: white;
+                padding: 12px 30px;
+                border-radius: 30px;
+                font-weight: bold;
+                text-decoration: none;
+                transition: background-color 0.3s ease;
+                border: none;
+                cursor: pointer;
+            }
+            form button:hover {
+                background-color: rgb(68, 190, 68);
+                transform: translateY(-2px);
+            }
+        </style>
+
+        <div class="form-group">
+            <label for="nome">Nome Completo</label>
+            <input type="text" id="nome" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+            <label for="peso">Peso (kg)</label>
+            <input type="number" id="peso" step="0.1" placeholder="Ex: 70.5" required>
+        </div>
+        <div class="form-group">
+            <label for="altura">Altura (m)</label>
+            <input type="number" id="altura" step="0.01" placeholder="Ex: 1.75" required>
+        </div>
+        
+        <input type="hidden" id="plano-escolhido" value="">
+
+        <button type="submit">Finalizar Cadastro</button>
+    </form>
+
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        const plano = params.get('plano'); 
+        
+        if (plano) {
+            const tituloEl = document.getElementById('plano-escolhido-titulo');
+            const inputEl = document.getElementById('plano-escolhido');
+            
+            let nomePlano = plano.charAt(0).toUpperCase() + plano.slice(1);
+            tituloEl.innerText = 'Plano Escolhido: ' + nomePlano;
+            
+            inputEl.value = plano;
+        } else {
+            const tituloEl = document.getElementById('plano-escolhido-titulo');
+            tituloEl.innerText = 'Nenhum plano selecionado';
+        }
+    });
+</script>
+<script>
+    document.getElementById('form-cadastro-plano').addEventListener('submit', async (event) => {
+        event.preventDefault(); 
+
+        const mensagemDiv = document.getElementById('mensagem-cadastro');
+
+        const nome = document.getElementById('nome').value;
+        const email = document.getElementById('email').value;
+        const peso = parseFloat(document.getElementById('peso').value);
+        const altura = parseFloat(document.getElementById('altura').value);
+        const plano = document.getElementById('plano-escolhido').value;
+
+        const usuario = {
+            nome: nome,
+            email: email,
+            peso: peso,
+            altura: altura,
+            plano: plano
+        };
+
+        try {
+            const response = await fetch('/api/usuarios', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(usuario)
+            });
+
+            if (!response.ok) {
+                const erro = await response.json();
+                
+                mensagemDiv.innerText = erro.erro || 'Falha ao cadastrar. Tente novamente.';
+                mensagemDiv.style.backgroundColor = '#f8d7da';
+                mensagemDiv.style.color = '#721c24';
+                mensagemDiv.style.borderColor = '#f5c6cb';
+                mensagemDiv.style.display = 'block';
+                
+                throw new Error(erro.erro || 'Falha ao cadastrar.');
+            }
+
+            mensagemDiv.innerText = 'Cadastro realizado com sucesso! Em breve entraremos em contato. Redirecionando...';
+            mensagemDiv.style.backgroundColor = '#d4edda';
+            mensagemDiv.style.color = '#155724';
+            mensagemDiv.style.borderColor = '#c3e6cb';
+            mensagemDiv.style.display = 'block';
+
+            document.getElementById('form-cadastro-plano').reset();
+            
+            setTimeout(() => {
+                window.location.href = '/'; 
+            }, 3000); 
+
+        } catch (error) {
+            console.error('Erro no cadastro:', error);
+            mensagemDiv.innerText = 'Erro de conexão. Tente novamente mais tarde.';
+            mensagemDiv.style.backgroundColor = '#f8d7da';
+            mensagemDiv.style.color = '#721c24';
+            mensagemDiv.style.borderColor = '#f5c6cb';
+            mensagemDiv.style.display = 'block';
+        }
+    });
+</script>
+
+{% endblock %} 

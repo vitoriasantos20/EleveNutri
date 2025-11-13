@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin - Lista de Cadastros{% endblock %}
+
+{% block content %}
+
+<style>
+    .admin-nav { background: #333; padding: 10px; text-align: center; margin: 20px auto; max-width: 600px; border-radius: 8px;}
+    .nav-btn { background: #555; color: white; padding: 10px 20px; border: none; cursor: pointer; margin: 0 5px; border-radius: 5px; }
+    .nav-btn.active { background: #008cba; }
+    .admin-container { padding: 20px; max-width: 600px; margin: 20px auto; }
+    .view { border: 1px solid #ccc; padding: 20px; background: #fff; border-radius: 8px;}
+    .hidden { display: none; }
+    .card { background: #f9f9f9; border: 1px solid #eee; border-radius: 5px; padding: 15px; margin-bottom: 10px; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; }
+    .form-group input { width: 95%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;}
+    .view button { background: #008cba; color: white; padding: 10px 15px; border: none; cursor: pointer; border-radius: 4px; }
+    .btn-excluir { background: #c12; color: white; font-size: 12px; padding: 5px 8px;}
+    #resultado-imc { margin-top: 20px; font-weight: bold; }
+</style>
+
+<section id="titulo">
+    <h1>Painel Administrativo</h1>
+    <p>Visualize os usuários cadastrados e calcule o IMC.</p>
+</section>
+
+<div class="admin-nav">
+    <button id="nav-lista" class="nav-btn">Lista de Usuários</button>
+    <button id="nav-cadastrar" class="nav-btn">Cadastrar </button>
+    <button id="nav-home" class="nav-btn">Calcular IMC</button>
+</div>
+
+<div class="admin-container">
+
+    <div id="view-lista" class="view">
+        <h2>Usuários Cadastrados</h2>
+        <div id="lista-usuarios">
+            </div>
+    </div>
+
+    <div id="view-cadastrar" class="view hidden">
+        <h2>Cadastrar Novo Usuário </h2>
+        <form id="form-cadastrar">
+            <div class="form-group">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="peso">Peso (kg)</label>
+                <input type="number" id="peso" step="0.1" required>
+            </div>
+            <div class="form-group">
+                <label for="altura">Altura (m)</label>
+                <input type="number" id="altura" step="0.01" required>
+            </div>
+            <button type="submit">Salvar</button>
+            <button type="button" id="btn-reset">Limpar</button>
+        </form>
+        <p id="msg-cadastrar"></p>
+    </div>
+
+    <div id="view-home" class="view hidden">
+        <h2>Calculadora de IMC</h2>
+        <div class="form-group">
+            <label for="home-nome">Nome (Opcional)</label>
+            <input type="text" id="home-nome" placeholder="Seu nome">
+        </div>
+        <div class="form-group">
+            <label for="home-peso">Peso (kg)</label>
+            <input type="number" id="home-peso" placeholder="Ex: 70.5">
+        </div>
+        <div class="form-group">
+            <label for="home-altura">Altura (m)</label>
+            <input type="number" id="home-altura" placeholder="Ex: 1.75">
+        </div>
+        <button id="btn-calcular">Calcular</button>
+        <div id="resultado-imc" class="card hidden"></div>
+    </div>
+
+</div>
+
+<script src="dao.js"></script>
+<script src="controllers.js"></script>
+<script src="app.js"></script>
+
+{% endblock %}

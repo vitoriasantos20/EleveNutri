@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>{% block title %}EleveNutri{% endblock %}</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="top-bar"></div>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="branding">
+                <div class="logo">
+                    <img src="imagens/logo.png" alt="Logo do site">
+                </div>
+                <div class="nome-site">EleveNutri</div>
+            </a>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="{{ 'active' if active_page == 'index' else '' }}">Início</a></li>
+                    <li><a href="planos.html" class="{{ 'active' if active_page == 'planos' else '' }}">Planos</a></li>
+                    <li><a href="receitas.html" class="{{ 'active' if active_page == 'receitas' else '' }}">Receitas</a></li>
+                    <li><a href="sobre.html" class="{{ 'active' if active_page == 'sobre' else '' }}">Sobre Nós</a></li>
+                    <li><a href="suporte.html" class="{{ 'active' if active_page == 'suporte' else '' }}">Suporte</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>EleveNutri</h3>
+                    <p>Promovendo saúde e bem-estar através da nutrição equilibrada e personalizada para diabetes e colesterol.</p>
+                    <div class="social-icons">
+                        <a href="#">📷</a> <a href="#">👍</a> <a href="#">▶️</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="planos.html">Planos</a></li>
+                        <li><a href="receitas.html">Receitas</a></li>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul class="contact-info">
+                        <li><span>📞</span> (11) 95678-0947</li>
+                        <li><span>📧</span> elevenutri@gmail.com</li>
+                        <li><span>📍</span> Av. Paulista, 1000<br>São Paulo-SP</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sub-footer">
+                <p>© 2024 EleveNutri. Todos os direitos reservados.</p>
+                <div class="sub-footer-links">
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

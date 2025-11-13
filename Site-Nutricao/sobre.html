@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre nós</title>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --primary-color: #61a348;
+            --dark-grey: #36454F;
+            --text-color: #333;
+            --background-color: #f8f9fa;
+            --white-color: #ffffff;
+            --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            color: var(--text-color);
+            background-color: white;
+        }
+
+        h1,
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--primary-color);
+            padding: 4px 0;
+            z-index: 200;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .main-header {
+            background-color: var(--white-color);
+            padding: 5px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-top: 10px;
+        }
+
+        .branding {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nome-site {
+            font-family: serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-left: 10px;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .main-nav ul li {
+            margin-left: 35px;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            padding-bottom: 5px;
+            font-family: serif;
+            font-size: 20px;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .main-nav ul li a:hover,
+        .main-nav ul li a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+
+        #titulo {
+            text-align: center;
+            padding: 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        #titulo h1 {
+            font-size: 4.0em;
+            font-weight: 900;
+            margin-bottom: 5px;
+            letter-spacing: -1px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color: rgb(10, 53, 10);
+        }
+
+        #titulo p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+
+        .missao {
+            background-color: #e5fced;
+            text-align: center;
+            margin: 20px auto;
+            width: 1200px;
+            border-radius: 20px;
+            padding: 10px 0px;
+            line-height: 1.6;
+        }
+
+        .missao h2 {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color: rgb(10, 53, 10);
+            font-size: 3.0em;
+            margin: 2px;
+            padding-top: 20px;
+        }
+
+        .missao p {
+            font-size: 20px;
+            padding-bottom: 15px;
+        }
+
+
+        .visao {
+            background-color: white;
+            text-align: center;
+            margin: 20px 90px;
+            padding: 8px 20px;
+            border-radius: 20px;
+
+
+        }
+
+        .visao h2 {
+            font-size: 30px;
+
+        }
+
+        .visao p {
+            font-size: 15px;
+        }
+
+
+
+
+        .features-section {
+            padding: 60px 20px;
+            text-align: center;
+            background-color: var(--background-color);
+        }
+
+
+        .section-title {
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-grey);
+        }
+
+        .section-subtitle {
+            margin-bottom: 40px;
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .features-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .icons {
+            font-size: 30px;
+        }
+
+        .feature-card {
+            background: var(--white-color);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            flex: 1 1 250px;
+            max-width: 280px;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card img {
+            width: 60px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.0em;
+            color: var(--primary-color);
+        }
+
+        .feature-card p {
+            margin-bottom: 15px;
+            font-size: 0.80em;
+            color: #555;
+        }
+
+
+        .container-equipe {
+            text-align: center;
+
+        }
+
+        .nossa-equipe {
+            justify-content: center;
+            display: flex;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .equipe {
+            border: 1px solid rgb(189, 188, 188);
+            border-radius: 20px;
+            width: 500px;
+            padding: 10px 20px;
+
+        }
+
+        .equipe img {
+            width: 150px;
+            border-radius: 50%;
+            margin-top: 20px;
+        }
+
+        .container-equipe h2 {
+            font-size: 38px;
+        }
+
+        .equipe h4 {
+            font-size: 25px;
+            margin: 10px;
+        }
+
+        .equipe h5 {
+            color: rgb(68, 190, 68);
+            margin: 2px 0;
+            padding: 2px 0;
+            font-size: 0.9em;
+        }
+
+        .equipe i {
+            color: grey;
+            font-size: 14px;
+
+        }
+
+        .equipe p {
+            line-height: 20px;
+        }
+
+        .resultados-container {
+            background-color: #faf9f9;
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 900px;
+            margin: 30px auto;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .resultados-container h2 {
+            text-align: center;
+            color: #004d26;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .resultados-container p {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .resultados-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .resultado-item {
+            background-color: white;
+            border-radius: 20px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .resultado-item i {
+            color: #1db954;
+            font-size: 20px;
+            margin-right: 10px;
+        }
+
+
+
+        .historia-container {
+            max-width: 800px;
+            margin: auto;
+            padding: 40px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .historia-container h2 {
+            text-align: center;
+            color: #004d26;
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .linha-tempo {
+            position: relative;
+            margin-left: 20px;
+            padding-left: 30px;
+            border-left: 3px solid #b8e6cc;
+        }
+
+        .item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .item::before {
+            content: attr(data-ano);
+            position: absolute;
+            left: -65px;
+            top: 0;
+            background-color: #b8e6cc;
+            color: #004d26;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .item h3 {
+            color: #004d26;
+            margin: 0 0 6px;
+            font-size: 1.2rem;
+        }
+
+        .item p {
+            margin: 0;
+            color: #333;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 600px) {
+            .historia-container {
+                padding: 20px;
+            }
+
+            .item::before {
+                left: -55px;
+                width: 45px;
+                height: 45px;
+                font-size: 0.9rem;
+            }
+        }
+
+
+
+        .ver-planos {
+            background-color: #e5fced;
+            text-align: center;
+            margin: 20px auto;
+            width: 1200px;
+            border-radius: 20px;
+            padding: 40px 0;
+            line-height: 1.6;
+        }
+
+        .ver-planos p {
+            font-size: 20px;
+            padding-bottom: 15px;
+        }
+
+        .btn a {
+            display: inline-block;
+            background-color: rgb(95, 235, 95);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn a:hover {
+            background-color: rgb(68, 190, 68);
+            transform: translateY(-5px);
+        }
+
+.site-footer {
+    background-color: #f9f9f9;
+    padding-top: 10px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.footer-grid {
+    
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 60px; 
+    justify-items: center; 
+    align-items: start;
+}
+
+
+
+.footer-column h3 {
+    font-size: 15px;
+    color: #0d4a2b;
+    margin-bottom: 10px;
+}
+
+.footer-column p,
+.footer-column li {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.8;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li a {
+    color: #555;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+    color: var(--primary-color);
+}
+
+.footer-column .social-icons a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: #555;
+    font-size: 18px;
+}
+
+.contact-info li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sub-footer {
+    border-top: 1px solid #e0e0e0;
+    margin-top: 10px;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #777;
+}
+
+.sub-footer-links a {
+    color: #777;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.sub-footer-links a:hover {
+    color: #333;
+}
+    </style>
+
+</head>
+
+<body>
+    <div class="top-bar"></div>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="branding">
+                <div class="logo">
+                    <img src="imagens/logo.png" alt="Logo do site">
+                </div>
+                <div class="nome-site">EleveNutri</div>
+            </a>
+
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="planos.html">Planos</a></li>
+                    <li><a href="receitas.html">Receitas</a></li>
+                    <li><a href="sobre.html" class="active">Sobre Nós</a></li>
+                    <li><a href="suporte.html">Suporte</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+</body>
+
+<section id="titulo">
+    <h1>Conheça a EleveNutri</h1>
+    <p>Descubra nossa coleção de receitas nutritivas, práticas e saborosas. Cada receita foi
+        desenvolvida <br> por nossos nutricionistas para ajudar você a manter uma alimentação <br>equilibrada.</p>
+
+
+</section>
+
+
+<section class="missao">
+    <h2>Nossa Missão</h2>
+    <p>Oferecer acompanhamento nutricional especializado para quem busca controlar o diabetes e o colesterol <br> de
+        forma
+        natural, segura e personalizada. Acreditamos que a educação alimentar é o primeiro passo <br> para transformar
+        hábitos,
+        prevenir complicações e viver
+        com mais energia e bem-estar.</p>
+    <div class="visao">
+        <h2>Nossa Visão</h2>
+        <p>Ser referência no Brasil em nutrição funcional e preventiva, mostrando que é possível viver bem mesmo com
+            condições <br> crônicas como diabetes e dislipidemia.
+            Queremos transformar a maneira como as pessoas enxergam <br> a alimentação — não como restrição, mas como
+            ferramenta de cura e equilíbrio.</p>
+    </div>
+</section>
+
+<section class="features-section">
+    <h2 class="section-title">Nossos Valores</h2>
+    <p class="section-subtitle">
+        Os princípios que norteiam nosso trabalho e relacionamento com os clientes
+    </p>
+
+    <div class="container features-container">
+        <div class="feature-card">
+            <span class="icons">🍎</span>
+            <h3>Empatia e acolhimento</h3>
+            <p>Cada pessoa tem uma história e um desafio único. Nosso papel é ouvir, entender e oferecer um plano real,
+                compatível com sua rotina e preferências.</p>
+
+        </div>
+        <div class="feature-card">
+            <span class="icons">💚</span>
+            <h3>Evidência científica</h3>
+            <p>Todos os nossos planos e orientações são baseados em estudos atualizados e práticas seguras, sempre com
+                acompanhamento profissional.</p>
+
+        </div>
+        <div class="feature-card">
+            <span class="icons">🥦</span>
+            <h3>Sustentabilidade e Consistência</h3>
+            <p>Acreditamos em mudanças duradouras, alcançadas com equilíbrio e prazer à mesa — não com dietas radicais.
+            </p>
+
+        </div>
+        <div class="feature-card">
+            <span class="icons">🤝</span>
+            <h3>Comunidade de apoio</h3>
+            <p>Criamos um espaço de apoio, troca e motivação, para que ninguém caminhe sozinho nessa jornada de saúde.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="container-equipe">
+    <h2>Nossa Equipe</h2>
+    <div class="nossa-equipe">
+        <div class="equipe">
+            <img src="imagens/cliente03.png">
+            <h4>Dra. Fernanda Oliveira</h4>
+            <h5>Nutricionista-Chefe – CRN 12345</h5>
+            <p>Especialista em Nutrição Clínica e Metabólica</p>
+            <i>15 anos de experiência</i>
+        </div>
+        <div class="equipe">
+            <img src="imagens/cliente03.png">
+            <h4>Dr. Carlos Mendes</h4>
+            <h5>Nutricionista – CRN 67890</h5>
+            <p>Especialista em Nutrição Funcional e <br> Prevenção Cardiometabólica</p>
+            <i>10 anos de experiência</i>
+        </div>
+    </div>
+</section>
+
+
+<div class="resultados-container">
+    <h2>Nossos Resultados</h2>
+    <p>Números que comprovam nossa dedicação e eficiência</p>
+
+    <div class="resultados-grid">
+        <div class="resultado-item">
+            <i class="fas fa-check-circle"></i>✔ Mais de 500 vidas transformadas
+        </div>
+        <div class="resultado-item">
+            <i class="fas fa-check-circle"></i>✔ 98% de taxa de satisfação dos clientes
+        </div>
+        <div class="resultado-item">
+            <i class="fas fa-check-circle"></i>✔ 15kg de perda de peso média
+        </div>
+        <div class="resultado-item">
+            <i class="fas fa-check-circle"></i>✔ Redução média de 18% no LDL 
+        </div>
+        <div class="resultado-item">
+            <i class="fas fa-check-circle"></i>✔ Acompanhamento personalizado 24/7
+        </div>
+        <div class="resultado-item">
+            <i class="fas fa-check-circle"></i>✔ Mais de 200 receitas exclusivas desenvolvidas
+        </div>
+    </div>
+</div>
+
+<div class="historia-container">
+    <h2>Nossa História</h2>
+    <div class="linha-tempo">
+
+        <div class="item" data-ano="2019">
+            <h3>Fundação da EleveNutri</h3>
+            <p>A EleveNutri foi fundada pela Dra. Fernanda Oliveira com o objetivo de tornar a nutrição personalizada
+                acessível a mais pessoas através da tecnologia.</p>
+        </div>
+
+        <div class="item" data-ano="2021">
+            <h3>Expansão da Equipe</h3>
+            <p>Ampliamos nossa equipe com nutricionistas especializados e desenvolvemos nossa plataforma digital para
+                melhor atender nossos clientes.</p>
+        </div>
+
+        <div class="item" data-ano="2023">
+            <h3>Marca de 500 Clientes</h3>
+            <p>Alcançamos a marca de 500 vidas transformadas, consolidando-nos como referência em nutrição personalizada
+                online no Brasil.</p>
+        </div>
+
+        <div class="item" data-ano="2024">
+            <h3>Inovação Contínua</h3>
+            <p>Continuamos inovando com novas funcionalidades, parcerias estratégicas e a expansão de nossos serviços
+                para atender ainda melhor nossos clientes.</p>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+<section class="ver-planos">
+    <h2>Faça Parte da Nossa História</h2>
+    <p>Somos uma equipe apaixonada por promover saúde e qualidade de vida através da nutrição inteligente e acessível.
+        Nosso foco é ajudar pessoas com diabetes, colesterol alto e outras condições metabólicas a recuperarem o
+        equilíbrio do corpo e o prazer de se alimentar bem — sem restrições extremas.</p>
+    <div class="btn">
+        <a href="planos.html">Começar Minha Transformação</a>
+    </div>
+
+</section>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>EleveNutri</h3>
+                    <p>Promovendo saúde e bem-estar através da nutrição equilibrada e personalizada para diabetes e colesterol.</p>
+                    <div class="social-icons">
+                        <a href="#">📷</a> <a href="#">👍</a> <a href="#">▶️</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="planos.html">Planos</a></li>
+                        <li><a href="receitas.html">Receitas</a></li>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                    </ul>
+                </div>
+
+               
+
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul class="contact-info">
+                        <li><span>📞</span> (11) 95678-0947</li>
+                        <li><span>📧</span> elevenutri@gmail.com/li>
+                        <li><span>📍</span> Av. Paulista, 1000<br>São Paulo-SP</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sub-footer">
+                <p>© 2024 EleveNutri. Todos os direitos reservados.</p>
+                <div class="sub-footer-links">
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</html>

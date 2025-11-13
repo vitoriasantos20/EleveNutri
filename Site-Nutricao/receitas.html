@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+
+{% block title %}Receitas - EleveNutri{% endblock %}
+
+{% block content %}
+
+<section id="titulo">
+    <h1>Receitas Saudáveis e Deliciosas</h1>
+    <p>Descubra nossa coleção de receitas nutritivas, práticas e saborosas. Cada receita foi <br>
+        desenvolvida por nossos nutricionistas para ajudar você a manter uma alimentação <br>equilibrada.</p>
+</section>
+
+<section class="links">
+    <ul class="style-links">
+        <li class="active" data-filter="todos"><a href="#">Todas</a></li>
+        <li data-filter="cafe"><a href="#">Café da Manhã</a></li>
+        <li data-filter="almoco"><a href="#">Almoço</a></li>
+        <li data-filter="lanche"><a href="#">Lanche</a></li>
+        <li data-filter="jantar"><a href="#">Jantar</a></li>
+    </ul>
+</section>
+
+<div class="container" style="padding-top: 20px; padding-bottom: 20px;">
+    
+    <div class="card" data-modal="modal1" data-category="cafe">
+        <img src="imagens/smoothie.jfif" alt="Smoothie Verde Detox">
+        <div class="card-content">
+            <h3>Smoothie Verde Detox</h3>
+            <p>⏱️ 5 min • 🍴 Fácil</p>
+            <p class="kcal">180 kcal</p>
+        </div>
+    </div>
+
+    <div class="card" data-modal="modal2" data-category="almoco jantar">
+        <img src="imagens/salmao.jfif" alt="Salmão Grelhado com Quinoa">
+        <div class="card-content">
+            <h3>Salmão Grelhado com Quinoa</h3>
+            <p>⏱️ 25 min • 🍴 Médio</p>
+            <p class="kcal">420 kcal</p>
+        </div>
+    </div>
+
+    <div class="card" data-modal="modal3" data-category="almoco lanche">
+        <img src="imagens/salada.jfif" alt="Salada Colorida de Grão-de-Bico">
+        <div class="card-content">
+            <h3>Salada Colorida de Grão-de-Bico</h3>
+            <p>⏱️ 15 min • 🍴 Fácil</p>
+            <p class="kcal">280 kcal</p>
+        </div>
+    </div>
+
+    <div class="card" data-modal="modal4" data-category="cafe lanche">
+        <img src="imagens/panqueca.png" alt="Panqueca Integral de Banana">
+        <div class="card-content">
+            <h3>Panqueca Integral de Banana</h3>
+            <p>⏱️ 10 min • 🍴 Fácil</p>
+            <p class="kcal">210 kcal</p>
+        </div>
+    </div>
+
+    <div class="card" data-modal="modal5" data-category="cafe jantar">
+        <img src="imagens/omelete.png" alt="Omelete de Legumes Colorido">
+        <div class="card-content">
+            <h3>Omelete de Legumes Colorido</h3>
+            <p>⏱️ 12 min • 🍴 Fácil</p>
+            <p class="kcal">250 kcal</p>
+        </div>
+    </div>
+</div>
+
+<section class="ver-planos">
+    <h2>Quer Mais Receitas Exclusivas?</h2>
+    <p>Com nossos planos, você tem acesso a centenas de receitas personalizadas <br> para o seu perfil e
+        objetivos.
+        Cardápios semanais com lista de compras <br>incluída!</p>
+    <div class="btn">
+        <a href="suporte.html">Agendar Consulta Gratuita</a>
+    </div>
+</section>
+
+<div id="modal1" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <img src="imagens/smoothie.jfif" alt="Smoothie Verde Detox">
+        <h2>Smoothie Verde Detox</h2>
+        <p><strong>Tempo:</strong> 5 min | <strong>Calorias:</strong> 180 kcal | <strong>Dificuldade:</strong>
+            Fácil
+        </p>
+        <h3>Ingredientes</h3>
+        <ul>
+            <li>1 banana madura</li>
+            <li>1 xícara de espinafre fresco</li>
+            <li>1/2 abacate</li>
+            <li>200ml de água de coco</li>
+            <li>1 colher de sopa de chia</li>
+            <li>Suco de 1/2 limão</li>
+        </ul>
+        <h3>Modo de Preparo</h3>
+        <ul>
+            <li>Lave bem o espinafre e reserve</li>
+            <li>Descasque a banana e o abacate</li>
+            <li>Bata todos os ingredientes no liquidificador</li>
+            <li>Sirva imediatamente em copo gelado</li>
+            <li>Decore com sementes de chia</li>
+        </ul>
+    </div>
+</div>
+
+<div id="modal2" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <img src="imagens/salmao.jfif" alt="Salmão Grelhado com Quinoa">
+        <h2>Salmão Grelhado com Quinoa</h2>
+        <p><strong>Tempo:</strong> 25 min | <strong>Calorias:</strong> 420 kcal | <strong>Dificuldade:</strong>
+            Médio</p>
+        <h3>Ingredientes</h3>
+        <ul>
+            <li>150g filé de salmão</li>
+            <li>1/2 xícara de quinoa cozida</li>
+            <li>1 abobrinha média</li>
+            <li>1 tomate</li>
+            <li>1 colher de azeite</li>
+            <li>Sal, limão e pimenta</li>
+        </ul>
+        <h3>Modo de Preparo</h3>
+        <ul>
+            <li>Cozinhe a quinoa conforme instruções da embalagem</li>
+            <li>Tempere o salmão com sal, pimenta e limão</li>
+            <li>Grelhe o salmão por 4 minutos de cada lado</li>
+            <li>Refogue a abobrinha em cubos</li>
+            <li>Monte o prato e finalize com azeite</li>
+        </ul>
+    </div>
+</div>
+
+<div id="modal3" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <img src="imagens/salada.jfif" alt="Salada Colorida de Grão-de-Bico">
+        <h2>Salada Colorida de Grão-de-Bico</h2>
+        <p><strong>Tempo:</strong> 15 min | <strong>Calorias:</strong> 280 kcal | <strong>Dificuldade:</strong>
+            Fácil</p>
+        <h3>Ingredientes</h3>
+        <ul>
+            <li>1 xícara de grão-de-bico cozido</li>
+            <li>1 pepino cortado em cubos</li>
+            <li>1 tomate cereja</li>
+            <li>1/4 de cebola roxa</li>
+            <li>Folhas de hortelã</li>
+            <li>Azeite e vinagre balsâmico</li>
+        </ul>
+        <h3>Modo de Preparo</h3>
+        <ul>
+            <li>Misture o grão-de-bico com os vegetais</li>
+            <li>Adicione as folhas de hortelã</li>
+            <li>Tempere com azeite e vinagre</li>
+            <li>Deixe marinar por 10 minutos</li>
+            <li>Sirva fresco</li>
+        </ul>
+    </div>
+</div>
+
+<div id="modal4" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <img src="imagens/panqueca.png" alt="Panqueca Integral de Banana">
+        <h2>Panqueca Integral de Banana</h2>
+        <p><strong>Tempo:</strong> 10 min | <strong>Calorias:</strong> 210 kcal | <strong>Dificuldade:</strong>
+            Fácil</p>
+
+        <h3>Ingredientes</h3>
+        <ul>
+            <li>1 banana madura amassada</li>
+            <li>1 ovo</li>
+            <li>2 colheres de sopa de aveia em flocos</li>
+            <li>1 pitada de canela (opcional)</li>
+            <li>1 fio de óleo de coco para untar</li>
+        </ul>
+
+        <h3>Modo de Preparo</h3>
+        <ul>
+            <li>Amasse bem a banana com um garfo até virar um purê.</li>
+            <li>Adicione o ovo e misture bem até ficar homogêneo.</li>
+            <li>Junte a aveia e a canela, mexendo até formar uma massa cremosa.</li>
+            <li>Aqueça uma frigideira antiaderente com um fio de óleo de coco.</li>
+            <li>Despeje pequenas porções da massa e doure dos dois lados. Sirva com frutas frescas!</li>
+        </ul>
+    </div>
+</div>
+
+<div id="modal5" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <img src="imagens/omelete.png" alt="Omelete de Legumes Colorido">
+        <h2>Omelete de Legumes Colorido</h2>
+        <p><strong>Tempo:</strong> 12 min | <strong>Calorias:</strong> 250 kcal | <strong>Dificuldade:</strong>
+            Fácil</p>
+
+        <h3>Ingredientes</h3>
+        <ul>
+            <li>2 ovos</li>
+            <li>2 colheres de sopa de leite</li>
+            <li>1/4 de cebola picada</li>
+            <li>1/4 de pimentão vermelho picado</li>
+            <li>1/4 de cenoura ralada</li>
+            <li>Sal e orégano a gosto</li>
+            <li>1 colher de chá de azeite</li>
+        </ul>
+
+        <h3>Modo de Preparo</h3>
+        <ul>
+            <li>Bata os ovos com o leite, o sal e o orégano em uma tigela.</li>
+            <li>Aqueça uma frigideira com azeite e refogue os legumes por 2 minutos.</li>
+            <li>Despeje a mistura de ovos sobre os legumes refogados.</li>
+            <li>Tampe e cozinhe em fogo baixo até firmar a parte de cima.</li>
+            <li>Vire com cuidado, doure o outro lado e sirva quente!</li>
+        </ul>
+    </div>
+</div>
+
+
+<script>
+    const cards = document.querySelectorAll('.card');
+    const modals = document.querySelectorAll('.modal');
+    const closes = document.querySelectorAll('.close');
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const modalId = card.getAttribute('data-modal');
+            document.getElementById(modalId).style.display = 'flex';
+        });
+    });
+
+    closes.forEach(close => {
+        close.addEventListener('click', () => {
+            close.parentElement.parentElement.style.display = 'none';
+        });
+    });
+
+    window.onclick = function (e) {
+        if (e.target.classList.contains('modal')) {
+            e.target.style.display = 'none';
+        }
+    }
+
+    const filterItems = document.querySelectorAll('.style-links li');
+    const recipeCards = document.querySelectorAll('.container .card');
+
+    filterItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault(); 
+            const filter = item.getAttribute('data-filter');
+
+            filterItems.forEach(li => li.classList.remove('active'));
+            item.classList.add('active');
+
+            recipeCards.forEach(card => {
+                const categories = card.getAttribute('data-category'); 
+                if (filter === 'todos' || categories.includes(filter)) {
+                    card.style.display = 'block'; 
+                } else {
+                    card.style.display = 'none'; 
+                }
+            });
+        });
+    });
+</script>
+
+{% endblock %}

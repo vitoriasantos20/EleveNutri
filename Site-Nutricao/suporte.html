@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block title %}Suporte - EleveNutri{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+    <div class="hero-content">
+        <h1>Como podemos ajudar?</h1>
+        <p>Nossa equipe de suporte está sempre pronta para esclarecer suas dúvidas.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="contact-info-container">
+        <div class="info-card">
+            <i class="fas fa-phone icon"></i>
+            <h3>Telefone</h3><br>
+            <p class="main-text">(11) 95678-0947</p>
+            <p class="sub-text">Seg à Sex, 8h às 18h</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fas fa-envelope icon"></i>
+            <h3>E-mail</h3><br>
+            <p class="main-text">elevenutri@gmail.com</p>
+            <p class="sub-text">Resposta em até 24h</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fab fa-whatsapp icon"></i>
+            <h3>WhatsApp</h3><br>
+            <p class="main-text">(11) 96273-9437</p>
+            <p class="sub-text">Seg à Sex, 8h às 20h</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fas fa-map-marker-alt icon"></i>
+            <h3>Endereço</h3><br>
+            <p class="main-text">Av. Paulista, 1000</p>
+            <p class="sub-text">São Paulo - SP</p>
+        </div>
+    </div>
+</section>
+
+
+<section class="contact-faq-section">
+    <div class="form-container">
+        <h2>Entre em Contato</h2>
+
+        {% if mensagem_enviada %}
+            <div style="background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                <strong>Obrigado!</strong> Sua mensagem foi enviada com sucesso.
+            </div>
+        {% endif %}
+        
+        <form action="suporte.html" method="POST">
+            <div class="form-group">
+                <label for="nome">Nome Completo *</label>
+                <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="telefone">Telefone</label>
+                <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999">
+            </div>
+            <div class="form-group">
+                <label for="assunto">Assunto *</label>
+                <select id="assunto" name="assunto" required>
+                    <option value="" disabled selected>Selecione o assunto</option>
+                    <option value="planos">Dúvida sobre planos</option>
+                    <option value="suporte">Suporte técnico</option>
+                    <option value="consulta">Consulta nutricional</option>
+                    <option value="cancelamento">Cancelamento</option>
+                    <option value="outro">Outro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="mensagem">Mensagem *</label>
+                <textarea id="mensagem" name="mensagem" rows="6" placeholder="Descreva sua dúvida ou comentário..."
+                    required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i> Enviar Mensagem
+            </button>
+        </form>
+    </div>
+
+    <div class="faq-container">
+        <h2>Perguntas Frequentes</h2>
+
+        <details class="faq-item">
+            <summary>Como funciona o acompanhamento nutricional?</summary>
+            <p>Nosso acompanhamento é feito por nutricionistas qualificados...</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Posso cancelar a qualquer momento?</summary>
+            <p>Sim! Não temos fidelidade...</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>As receitas consideram restrições alimentares?</summary>
+            <p>Absolutamente! Criamos cardápios considerando suas restrições...</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Como recebo meus cardápios?</summary>
+            <p>Seus cardápios são disponibilizados no nosso app móvel...</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Quanto tempo para ver resultados?</summary>
+            <p>Os resultados variam de pessoa para pessoa...</p>
+        </details>
+
+    </div>
+</section>
+
+
+<section class="info-section">
+    <div class="info-card">
+        <h3 class="card-title">
+            <i class="fas fa-clock"></i>
+            Horários de Atendimento
+        </h3>
+        <div class="schedule-list">
+            <div class="schedule-item">
+                <span>Segunda a Sexta:</span>
+                <strong>8h às 20h</strong>
+            </div>
+            <div class="schedule-item">
+                <span>Sábados:</span>
+                <strong>9h às 15h</strong>
+            </div>
+            <div class="schedule-item">
+                <span>Domingos:</span>
+                <strong>Emergências</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h3 class="card-title">
+            <i class="fas fa-headset"></i>
+            Suporte de Emergência
+        </h3>
+        <p class="card-description">
+            Para situações urgentes relacionadas à saúde, entre em contato conosco através do WhatsApp 24/7.
+        </p>
+        <a href="#" class="outline-btn">WhatsApp Emergencial</a>
+    </div>
+</section>
+
+<section class="cta-banner">
+    <h2>Não Encontrou Sua Resposta?</h2>
+    <p>Nossa equipe está sempre disponível para ajudar. Entre em contato conosco e teremos prazer em esclarecer
+        todas as suas dúvidas.</p>
+    <a href="#" class="cta-button">Falar com Especialista</a>
+</section>
+
+{% endblock %}
